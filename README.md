@@ -39,8 +39,9 @@ so every machine has the same set;
 ## Third-party skills
 
 [`external.txt`](external.txt) lists them, one source per line: Matt Pocock's `codebase-design`,
-`grilling` and `writing-for-agents`; `term`; `impeccable`; `shadcn`;
-the BeautifulRust `rust-best-practices` and `rust-review`; and Emil Kowalski's design-engineering, animation, worst-case and mobile skills.
+`grilling` and `writing-for-agents`, and `term`. Only skills every repository uses are global: a UI or
+Rust skill (`impeccable`, `shadcn`, Emil Kowalski's, BeautifulRust's) is added in the repository that needs it,
+since each global skill's description loads into every session.
 
 ## Adding a skill
 
