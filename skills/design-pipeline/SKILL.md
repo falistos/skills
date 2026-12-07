@@ -39,7 +39,7 @@ Pick the single most important screen from the brief and render *the same screen
 Route by availability:
 
 1. **Paper** (`paper-desktop`) if running: comps on the canvas.
-3. **One self-contained HTML file**, three sections, opened in the browser. The default when in doubt.
+2. **One self-contained HTML file**, three sections, opened in the browser. The default when in doubt.
 
 Each direction gets a caption: name and one-line thesis; a reference product **with its URL**; **what it is bad at**.
 
