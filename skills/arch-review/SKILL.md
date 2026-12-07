@@ -36,8 +36,8 @@ here; personal preference is a Suggestion at most.
 
 ### Independent analysis
 
-Unless `fast` was requested, run Codex read-only in the background with `codex exec -s read-only`, using a
-prompt file. Its brief includes:
+Unless `fast` was requested, run a read-only review in the background by another model family than the author's via the harness's
+delegation, respecting any repo routing rules, using a prompt file. Its brief includes:
 
 - Scope, project context and calibration above; design choices only, with the same exclusions.
 - Responsibilities, abstractions, domain, API/extensibility, state ownership, error strategy and Java 21+

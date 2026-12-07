@@ -68,7 +68,7 @@ Layered gradients, mesh, grain, dither or a shader as background. Foreground res
 
 **Bad at** — battery and bundle (one hero surface, not six); ages fast.
 
-Source: Paper Shaders, Canvas UI, `@motion-menu` — see `ui-sources/reference/craft.md`.
+Source: Paper Shaders, Canvas UI, `@motion-menu` — see `reference/sources/craft.md`.
 
 ### 5. High contrast / brutal
 

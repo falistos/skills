@@ -39,9 +39,9 @@ Item pages also serve markdown: append `.md` to `https://registry.directory/{own
 | `@tailark` | tailark.com | Marketing/landing blocks |
 | `@kokonutui` | kokonutui.com | 100+ Tailwind components |
 
-## Specialist primitives — defer to `pick-ui-library`
+## Specialist primitives — defer to `pick-ui-library` (if installed in the repository)
 
-For the canonical React pick per task (numbers, OTP inputs, command menus, toasts, charts, virtualisation, drag and drop, state, styling), invoke **`pick-ui-library`** explicitly: it is curated, one answer per task, and better maintained than a copy.
+For the canonical React pick per task (numbers, OTP inputs, command menus, toasts, charts, virtualisation, drag and drop, state, styling), invoke **`pick-ui-library`** explicitly if installed in the repository: it is curated, one answer per task, and better maintained than a copy.
 
 It does not cover:
 
@@ -74,7 +74,7 @@ It does not cover:
 Symptoms of rebuilding something that exists:
 
 - **Hand-rolling a kanban, gantt, colour picker, file dropzone or code editor** → `@kibo-ui`, weeks of work each.
-- **Writing a chat transcript, streaming message or tool-call card** → `reference/ai-interfaces.md`.
+- **Writing a chat transcript, streaming message or tool-call card** → `ai-interfaces.md`.
 - **Reimplementing a combobox or date picker because the project isn't React** → Ark UI / Zag.js.
 - **A full component library for one primitive** → install the single primitive.
 - **Copying markup from a fetched inspiration page** → galleries render code through JS; what you fetched is not the component. Find it in a registry.
