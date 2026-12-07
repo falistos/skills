@@ -22,7 +22,8 @@ ask for a list or whether to analyze first.
 
 ## Opt-in Codex review
 
-1. Stage this item's files; run `codex exec review --uncommitted` in a fresh thread, with what/why and a
+1. Stage this item's files; have another model family than the author's review the uncommitted
+   changes in a fresh context via the harness's delegation, respecting any repo routing rules, with what/why and a
    request for correctness, edge cases and regressions: pass/warn/fail, `file:line`, suggested fixes.
 2. Verify each finding in code; retain only real issues introduced within scope and lower exaggerated
    severity. All invalid means pass.

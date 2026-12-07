@@ -22,7 +22,7 @@ Audit accessibility, performance, responsive layout and theming: focus handling,
 
 ## Pass 4 — Motion
 
-If anything animates, invoke **`review-animations`**. Rules it holds you to:
+If anything animates, invoke **`review-animations`** if installed in the repository. Rules it holds you to:
 
 | Case | Easing |
 |---|---|
@@ -43,7 +43,7 @@ Common defects: starting from `scale(0)` (start near 0.8 so it reads as physical
 
 ## Pass 5 — Cleanup
 
-Invoke **`baseline-ui`** for spacing, hierarchy and typography.
+Invoke **`baseline-ui`**, if installed in the repository, for spacing, hierarchy and typography.
 
 ## Pass 6 — See it
 

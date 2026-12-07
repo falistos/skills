@@ -36,13 +36,12 @@ so every machine has the same set;
 | [questionnaire](skills/questionnaire) | Draft an async questionnaire for facts only someone else knows (invoked by hand) |
 | [research](skills/research) | Compare how serious projects solve a problem, or check API and version facts at the source |
 | [step-by-step](skills/step-by-step) | Walk review findings one by one, with validation and a commit each (invoked by hand) |
-| [ui-sources](skills/ui-sources) | Source real UI components, registries, kits, tokens and design systems (invoked by hand) |
 
 ## Third-party skills
 
 [`external.txt`](external.txt) lists them, one source per line: Matt Pocock's `codebase-design`,
-`grilling` and `writing-for-agents`, `term`, and Theo's `council` and `full-send` (T3 Code, triggered only by
-their exact phrase). Only skills every repository uses are global: a UI or Rust skill (`shadcn`,
+`grilling` and `writing-for-agents`, `term`, and Theo's `council` (T3 Code, triggered only by
+its exact phrase). Only skills every repository uses are global: a UI or Rust skill (`shadcn`,
 BeautifulRust's) is added in the repository that needs it, since each global skill's description loads into
 every session.
 

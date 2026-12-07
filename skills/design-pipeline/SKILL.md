@@ -39,7 +39,6 @@ Pick the single most important screen from the brief and render *the same screen
 Route by availability:
 
 1. **Paper** (`paper-desktop`) if running: comps on the canvas.
-2. **The `design` skill**: multi-artboard canvas Artifact, one artboard per direction. Best when there is no project yet.
 3. **One self-contained HTML file**, three sections, opened in the browser. The default when in doubt.
 
 Each direction gets a caption: name and one-line thesis; a reference product **with its URL**; **what it is bad at**.
@@ -79,9 +78,8 @@ Add `Always read DESIGN.md before touching UI.` to `CLAUDE.md` or `AGENTS.md`. S
 
 ## Phase 4 — Build
 
-- **Code**: build against `DESIGN.md`. Source components through `ui-sources`; `pick-ui-library` gives the canonical React library per task.
+- **Code**: build against `DESIGN.md`. Source components through `reference/sources/README.md` (and `pick-ui-library` if installed in the repository).
 - **Canvas exploration**: Paper (`paper-desktop`) if running; iterate shapes there before committing to code.
-- **Static artefact or mock**: the `design` skill's canvas.
 
 Finish the main screen **fully** before starting a second; a half-finished set cannot be judged.
 
