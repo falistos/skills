@@ -1,6 +1,7 @@
 ---
 name: questionnaire
 description: "Draft an async questionnaire in French for facts only a client, partner or server staff knows (\"prépare des questions pour le staff\")."
+disable-model-invocation: true
 ---
 
 # Questionnaire

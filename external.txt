@@ -3,3 +3,4 @@
 # `npx skills update -g` keeps them current.
 mattpocock/skills codebase-design grilling writing-for-agents
 mediavee/term term
+t3dotgg/tstack council full-send

@@ -1,6 +1,7 @@
 ---
 name: arch-review
 description: "Review Java architecture or modernize its design (\"review archi\"), with alternatives and a refactoring plan."
+disable-model-invocation: true
 user-invocable: true
 argument-hint: "[package or module path to scope the review — omit for full project. Append 'fast' to skip Codex parallel analysis.]"
 ---

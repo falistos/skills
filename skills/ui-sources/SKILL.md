@@ -1,6 +1,7 @@
 ---
 name: ui-sources
-description: Source real UI components, shadcn registries, AI/agent interface kits, shader and motion tools, design tokens and public design systems instead of inventing them. Use when a UI needs a concrete component (command menu, data table, animated number, gradient background), when picking a library or design system, when asking "where do I get this from", or when building an agent interface (chat, tool calls, approvals, voice). Critique and polish are `impeccable`.
+description: Source real UI components, shadcn registries, AI/agent interface kits, shader and motion tools, design tokens and public design systems instead of inventing them. Use when a UI needs a concrete component (command menu, data table, animated number, gradient background), when picking a library or design system, when asking "where do I get this from", or when building an agent interface (chat, tool calls, approvals, voice).
+disable-model-invocation: true
 user-invocable: true
 argument-hint: "[what you need — e.g. 'chat UI', 'animated counter', 'non-react buttons', 'design system reference']"
 ---
@@ -19,7 +20,7 @@ A catalogue of places to take real, working UI from.
 | Study how a real design system is built; token architecture | `reference/design-systems.md` |
 | Project is not React — Django, Rails, Laravel, Astro, plain HTML, Vue, Svelte | `reference/non-react.md` |
 
-Neighbouring skills own their lanes: **`pick-ui-library`** (canonical React library per task; invoke it explicitly, it never self-triggers), **`baseline-ui`** (spacing/hierarchy/typography cleanup), **`emil-design-eng`** and **`review-animations`** (craft and motion judgement), **`impeccable`** (direction, critique, polish).
+Neighbouring skills own their lanes: **`pick-ui-library`** (canonical React library per task; invoke it explicitly, it never self-triggers), **`baseline-ui`** (spacing/hierarchy/typography cleanup), **`review-animations`** (motion judgement).
 
 ## Ground rules
 

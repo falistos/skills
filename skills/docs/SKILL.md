@@ -1,6 +1,7 @@
 ---
 name: docs
 description: "Write or regenerate operator-facing project or plugin docs/wiki in wiki/, covering setup, configuration, commands, permissions and features with examples."
+disable-model-invocation: true
 user-invocable: true
 argument-hint: "[specific section to regenerate — omit for full documentation]"
 ---
