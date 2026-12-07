@@ -3,7 +3,3 @@
 # `npx skills update -g` keeps them current.
 mattpocock/skills codebase-design grilling writing-for-agents
 mediavee/term term
-pbakaus/impeccable impeccable
-shadcn-ui/ui shadcn
-morganlinton/BeautifulRust rust-best-practices rust-review
-emilkowalski/skills animate break-ui emil-design-eng mobile-native review-animations
