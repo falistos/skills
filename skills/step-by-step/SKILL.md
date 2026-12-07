@@ -1,6 +1,7 @@
 ---
 name: step-by-step
 description: "Use for \"step by step\", \"point par point\", or \"go\" on review findings, with user validation and a commit per item."
+disable-model-invocation: true
 ---
 
 # Step-by-step

@@ -40,4 +40,4 @@ Check for official ports before assuming React-only. React Bits has Vue and Svel
 
 ## Native and desktop
 
-For SwiftUI, Jetpack Compose, Flutter, React Native, JavaFX, WPF or Avalonia this skill has nothing: `ui-ux-pro-max` carries a database for those stacks, and `impeccable` has iOS and Android references.
+For SwiftUI, Jetpack Compose, Flutter, React Native, JavaFX, WPF or Avalonia this skill has nothing: `ui-ux-pro-max` carries a database for those stacks.

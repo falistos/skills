@@ -18,7 +18,7 @@ Load `density.md` and run the deletion pass. It is mechanical, needs no taste, a
 
 ## Pass 3 — Checklist
 
-Invoke **`impeccable audit`** (accessibility, performance, responsive, theming): focus handling, form semantics, tap targets, `prefers-reduced-motion`, contrast. Take its output as a defect list.
+Audit accessibility, performance, responsive layout and theming: focus handling, form semantics, tap targets, `prefers-reduced-motion`, contrast. Record each failure as a defect.
 
 ## Pass 4 — Motion
 

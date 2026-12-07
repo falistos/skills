@@ -2,8 +2,9 @@
 # Install this stack into each detected agent: the skills of this repo, then the third-party skills
 # listed in external.txt.
 # Usage:
-#   ./install.sh [--link] [skill ...]   every skill and external.txt, or only the named skills of this repo
+#   ./install.sh [--link] [--update] [skill ...]   every skill and external.txt, or only the named skills
 # --link symlinks each skill to this checkout, so a pull or an edit here is live everywhere.
+# --update then runs `npx skills update -g`, so a cron can keep the external skills current.
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd -P)
@@ -15,7 +16,14 @@ LOCK="$HOME/.agents/.skill-lock.json"
 [ -d "$SRC" ] || { echo "error: $SRC not found (run from a checkout of the repo)"; exit 1; }
 
 LINK=0
-if [ "${1:-}" = "--link" ]; then LINK=1; shift; fi
+UPDATE=0
+while [ "$#" -gt 0 ]; do
+  case $1 in
+    --link) LINK=1; shift ;;
+    --update) UPDATE=1; shift ;;
+    *) break ;;
+  esac
+done
 
 if [ "$#" -gt 0 ]; then
   SKILLS="$*"
@@ -73,6 +81,15 @@ DESTS=""
 # Remove the npx copies of skills this repo now links before linking over them.
 failed=0
 [ "$EXTERNAL" = 1 ] && { external || failed=1; }
+if [ "$UPDATE" = 1 ]; then
+  if ! command -v npx >/dev/null 2>&1; then
+    echo "skip --update: npx is missing"
+  elif (cd /tmp && npx -y skills update -g </dev/null >/dev/null); then
+    echo "updated: external skills"
+  else
+    echo "failed: npx skills update -g"; failed=1
+  fi
+fi
 
 # A skill removed from this repo leaves a dangling link behind in each agent's folder.
 if [ "$EXTERNAL" = 1 ]; then
@@ -109,4 +126,4 @@ for skill in $SKILLS; do
   done
 done
 
-[ "$failed" = 0 ] || { echo "error: external.txt was not fully applied; the next run retries it"; exit 1; }
+[ "$failed" = 0 ] || { echo "error: external skills were not fully applied or updated; the next run retries"; exit 1; }
