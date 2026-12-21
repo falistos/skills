@@ -51,8 +51,8 @@ remaining element is load-bearing: removing any makes the loop green.
 
 ## 3. Rank hypotheses
 
-Write 3–5 before testing any, each with a falsifiable prediction: "If X causes this, changing Y
-removes/worsens it." Discard or sharpen unfalsifiable claims. Show the ranked list to the user before testing;
+Before testing, write every hypothesis the evidence supports, each with a falsifiable prediction: "If X
+causes this, changing Y removes/worsens it." Discard or sharpen unfalsifiable claims. Show the ranked list to the user before testing;
 continue with your ranking if they are absent.
 
 ## 4. Instrument

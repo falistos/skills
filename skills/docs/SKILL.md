@@ -13,8 +13,8 @@ argument, regenerate only that section while reading enough context to verify it
 
 ## 1. Inventory
 
-Read build metadata/dependencies, all admin resources (manifest, config, messages) and Java code, using
-parallel Explore agents. Finish with a complete inventory:
+Read build metadata/dependencies, all admin resources (manifest, config, messages) and Java code. Delegate
+independent areas only when the project is too large to read directly. Finish with a complete inventory:
 
 - Commands/subcommands, arguments, flags, permissions and descriptions.
 - Every config key traced from YAML to Java usage.

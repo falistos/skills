@@ -3,7 +3,7 @@ name: arch-review
 description: "Review Java architecture or modernize its design (\"review archi\"), with alternatives and a refactoring plan."
 disable-model-invocation: true
 user-invocable: true
-argument-hint: "[package or module path to scope the review — omit for full project. Append 'fast' to skip Codex parallel analysis.]"
+argument-hint: "[package or module path to scope the review — omit for full project. Append 'fast' to skip the independent analysis.]"
 ---
 
 # Java architecture review
@@ -46,7 +46,7 @@ delegation, respecting any repo routing rules, using a prompt file. Its brief in
   location, problem, project-specific impact, root cause and concrete proposed fix.
 - Deferable findings are Minor or omitted; finish with solid design decisions.
 
-If Codex is missing or logged out, report it and continue the local analysis alone.
+If no other model family is available, report it and continue the local analysis alone.
 
 ### Local analysis, in parallel
 
@@ -67,9 +67,9 @@ When the repo or an installed skill documents its framework's architecture conve
 
 ## 3. Reconcile and report
 
-Wait for Codex. Both sources: `[Claude + Codex]`; local only: `[Claude]`; Codex only: verify in code before
-retaining `[Codex]`; disagreement: `[Disputed]` with both views. Deduplicate, keep the clearer explanation,
-and repeat the project-fit calibration.
+Wait for the independent analysis. Both sources: `[Both]`; local only: `[Local]`; independent only: verify in
+code before retaining `[Independent]`; disagreement: `[Disputed]` with both views. Deduplicate, keep the
+clearer explanation, and repeat the project-fit calibration.
 
 **Critical** prevents maintainability/extensibility required by stated goals; **Major** causes increasing pain
 worth addressing soon; **Minor** is worth fixing when touching the area. Distinguish clear mistakes from
