@@ -32,15 +32,17 @@ so every machine has the same set;
 | [design-pipeline](skills/design-pipeline) | Take a UI from a rough idea to named art directions, a `DESIGN.md`, a build and a review (invoked by hand) |
 | [diagnosing-bugs](skills/diagnosing-bugs) | Reproduce, explain and fix a bug, crash, failing test or performance regression |
 | [docs](skills/docs) | Write operator-facing docs: setup, configuration, commands, permissions, features (invoked by hand) |
+| [grilling](skills/grilling) | Stress-test a plan, decision or idea in rounds of questions |
 | [overhaul](skills/overhaul) | Review a whole project on six axes, then apply an approved plan in proven lots (invoked by hand) |
 | [questionnaire](skills/questionnaire) | Draft an async questionnaire for facts only someone else knows (invoked by hand) |
 | [research](skills/research) | Compare how serious projects solve a problem, or check API and version facts at the source |
 | [step-by-step](skills/step-by-step) | Walk review findings one by one, with validation and a commit each (invoked by hand) |
+| [writing-for-agents](skills/writing-for-agents) | Write skills, `AGENTS.md` and other documents agents read |
 
 ## Third-party skills
 
 [`external.txt`](external.txt) lists them, one source per line: Matt Pocock's `codebase-design`,
-`grilling` and `writing-for-agents`, `term`, and Theo's `council` (T3 Code, triggered only by
+`term`, and Theo's `council` (T3 Code, triggered only by
 its exact phrase). Only skills every repository uses are global: a UI or Rust skill (`shadcn`,
 BeautifulRust's) is added in the repository that needs it, since each global skill's description loads into
 every session.
@@ -56,4 +58,4 @@ A third-party skill is one line in `external.txt`, then `./install.sh`.
 
 ## License
 
-[MIT](LICENSE) © Mediavee. [diagnosing-bugs](skills/diagnosing-bugs/NOTICE) and [questionnaire](skills/questionnaire/NOTICE) credit the work they adapt.
+[MIT](LICENSE) © Mediavee. [diagnosing-bugs](skills/diagnosing-bugs/NOTICE), [grilling](skills/grilling/NOTICE), [questionnaire](skills/questionnaire/NOTICE) and [writing-for-agents](skills/writing-for-agents/NOTICE) credit the work they adapt.

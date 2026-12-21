@@ -20,7 +20,7 @@ comps.html
 └── section  C — <direction name>
 ```
 
-Open it in the browser. Keep it in the scratchpad or at the project root as `comps.html`, uncommitted.
+Show it in the harness's own preview when it has one, otherwise in the browser. Keep it in the scratchpad or at the project root as `comps.html`, uncommitted.
 
 Load fonts from Google Fonts or Fontshare: type is the biggest carrier of direction, and a comp with the wrong font tests nothing.
 

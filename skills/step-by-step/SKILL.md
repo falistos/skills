@@ -17,10 +17,10 @@ ask for a list or whether to analyze first.
 3. Implement the chosen solution.
 4. Run a relevant existing fast build/type/lint/test check before commit; skip only if none is quick. Add no
    tests.
-5. Offer commit / Codex review then commit / discard via the question tool; review is opt-in.
+5. Offer commit / independent review then commit / discard via the question tool; review is opt-in.
 6. Make one atomic conventional commit and advance.
 
-## Opt-in Codex review
+## Opt-in independent review
 
 1. Stage this item's files; have another model family than the author's review the uncommitted
    changes in a fresh context via the harness's delegation, respecting any repo routing rules, with what/why and a
