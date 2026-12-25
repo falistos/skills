@@ -29,6 +29,7 @@ so every machine has the same set;
 | [arch-review](skills/arch-review) | Review a Java project's architecture, with alternatives and a refactoring plan (invoked by hand) |
 | [clean-copy](skills/clean-copy) | Write or tighten user-facing strings |
 | [correct](skills/correct) | Turn a repeated mistake or a retrospective into a rule or a check that prevents it, or a hard-won procedure into a skill |
+| [council](skills/council) | Put one question to three models from different providers, then check their answers |
 | [design-pipeline](skills/design-pipeline) | Take a UI from a rough idea to named art directions, a `DESIGN.md`, a build and a review (invoked by hand) |
 | [diagnosing-bugs](skills/diagnosing-bugs) | Reproduce, explain and fix a bug, crash, failing test or performance regression |
 | [docs](skills/docs) | Write operator-facing docs: setup, configuration, commands, permissions, features (invoked by hand) |
@@ -41,11 +42,10 @@ so every machine has the same set;
 
 ## Third-party skills
 
-[`external.txt`](external.txt) lists them, one source per line: Matt Pocock's `codebase-design`,
-`term`, and Theo's `council` (T3 Code, triggered only by
-its exact phrase). Only skills every repository uses are global: a UI or Rust skill (`shadcn`,
-BeautifulRust's) is added in the repository that needs it, since each global skill's description loads into
-every session.
+[`external.txt`](external.txt) lists them, one source per line; today only our own `term`. An update installs
+whatever its source publishes, unread, so list only sources you control. Only skills every repository uses are
+global: a UI or Rust skill (`shadcn`, BeautifulRust's) is added in the repository that needs it, since each global
+skill's description loads into every session.
 
 ## Adding a skill
 
