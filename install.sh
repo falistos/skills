@@ -12,6 +12,8 @@ SRC="$HERE/skills"
 LIST="$HERE/external.txt"
 STAMP="$HOME/.agents/.external-skills.sum"
 LOCK="$HOME/.agents/.skill-lock.json"
+# Pinned: npx would otherwise run whatever was published last.
+CLI=skills@1.12.2
 
 [ -d "$SRC" ] || { echo "error: $SRC not found (run from a checkout of the repo)"; exit 1; }
 
@@ -47,7 +49,7 @@ external() {
   failed=0
   for name in $stale; do
     printf '%s\n' "$wanted" | grep -qx "$name" && continue
-    if (cd /tmp && npx -y skills remove "$name" -g -y </dev/null >/dev/null); then
+    if (cd /tmp && npx -y "$CLI" remove "$name" -g -y </dev/null >/dev/null); then
       echo "removed: $name"
     else
       echo "failed: removing $name"; failed=1
@@ -58,7 +60,7 @@ external() {
     while read -r source names; do
       [ -n "$source" ] || continue
       # shellcheck disable=SC2086
-      if (cd /tmp && npx -y skills add "$source" -g -y -s $names </dev/null >/dev/null); then
+      if (cd /tmp && npx -y "$CLI" add "$source" -g -y -s $names </dev/null >/dev/null); then
         echo "external: $source"
       else
         echo "failed: $source"; status=1
@@ -84,7 +86,7 @@ failed=0
 if [ "$UPDATE" = 1 ]; then
   if ! command -v npx >/dev/null 2>&1; then
     echo "skip --update: npx is missing"
-  elif (cd /tmp && npx -y skills update -g </dev/null >/dev/null); then
+  elif (cd /tmp && npx -y "$CLI" update -g </dev/null >/dev/null); then
     echo "updated: external skills"
   else
     echo "failed: npx skills update -g"; failed=1
