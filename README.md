@@ -20,7 +20,7 @@ cd skills
 `--link` makes the checkout the live source: a `git pull` or an edit here reaches every agent at once.
 `external.txt` is the complete list of npx skills: applied when it changes, it uninstalls any other npx skill,
 so every machine has the same set;
-`./install.sh --update` (or `npx skills update -g`) keeps them current.
+`./install.sh --update` keeps them current. The `skills` CLI version is pinned in `install.sh` (`CLI`).
 
 ## My skills
 
