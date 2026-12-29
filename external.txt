@@ -1,4 +1,3 @@
 # Third-party skills this stack follows: one source per line, then the skills taken from it.
 # install.sh adds them with `npx skills add <source> -g -s <skills>` and removes those no longer listed;
 # `npx skills update -g` keeps them current.
-mediavee/term term
