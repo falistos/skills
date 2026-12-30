@@ -1,6 +1,6 @@
 ---
 name: catch-up
-description: "Summarize changes since my last message or recover where a project stands across threads. Use for du neuf, où on en est or catch me up. Read-only."
+description: "Summarize changes since my last message or recover where a project stands across threads. Use for du neuf, bilan, où on en est or catch me up. Read-only."
 ---
 
 # Catch up
@@ -29,4 +29,5 @@ missing evidence and conflicts that matter.
 
 Lead with the change the reader can use. Give each outstanding decision with a recommendation
 and its consequence. End with the next action and who owns it when useful. If nothing changed,
-say so briefly. A separate instruction to resume follows today's scope and approvals.
+say so briefly. A status question does not suspend ongoing work. After answering, continue
+already active work under its own instructions. Leave paused or completed tasks alone.

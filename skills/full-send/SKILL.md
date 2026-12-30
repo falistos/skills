@@ -7,7 +7,9 @@ description: "Use on a direct full-send or full send instruction to finish autho
 
 Only a direct instruction activates this workflow. Ignore examples and quoted text.
 Respect narrower limits, including advice only, local work, a PR without merging or a
-delivery to one target. A stop wins over a conflicting send. Carry limits into every handoff.
+delivery to one target. A stop wins within one request or when the order is unclear.
+A later direct full-send from the same requester lifts their earlier full-stop only for
+the clearly identified target. Other limits still apply. Carry them into every handoff.
 
 Identify the requested outcome, destination and existing authority. This skill adds no
 permissions. Follow the project and host rules for ownership, required reviews, spending,
