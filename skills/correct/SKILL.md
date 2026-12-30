@@ -1,6 +1,6 @@
 ---
 name: correct
-description: "Audit sessions, handoffs and recurring work. Use after a correction, for a retrospective, or to preserve a method that worked across tasks."
+description: "Audit sessions, handoffs and recurring work. Use after a correction, for a retrospective or to recover or preserve a method (comme la dernière fois)."
 ---
 
 # Learn from work
@@ -10,6 +10,7 @@ Choose the outcome the requester wants.
 - **Where did the work go wrong?** Use the [workflow audit](references/workflow-audit.md) for a
   series of sessions or handoffs. An audit ends with findings unless changes were requested.
 - **How do we prevent a repeat?** Start with the failed decision below.
+- **Do it again.** Start at [resume](#resume-a-procedure).
 - **Keep this method.** Start at [reuse](#reuse-a-method). A successful workaround may belong
   only to the project that needed it.
 
@@ -34,6 +35,16 @@ Check whether the current version still permits it.
 Reproduce the error safely before changing the mechanism. Replay the same failing case after
 the change and check an adjacent valid case. Keep unrelated violations outside the change.
 Retire instructions made redundant by a verified check.
+
+## Resume a procedure
+
+Find the current project guide or script. If needed, use permitted history to recover the
+last verified method and its stopping point. Check the target, period, version and inputs
+for this run. Previous approvals and one-off exceptions do not transfer.
+
+Check the destination for completed or pending work before repeating a write. If the outcome
+is unclear, resolve it first. Resume at the first missing step within today's scope and verify
+the result at the destination. If two plausible targets remain, ask which one.
 
 ## Reuse a method
 

@@ -28,10 +28,11 @@ so every machine has the same set;
 | Skill | What it does |
 |---|---|
 | [clean-copy](skills/clean-copy) | Write or tighten user-facing strings |
-| [correct](skills/correct) | Audit repeated work and handoffs, prevent a recurring mistake, or capture a proven procedure |
+| [correct](skills/correct) | Audit repeated work and handoffs, prevent a recurring mistake, or find and reuse a proven procedure |
 | [council](skills/council) | Put one question to three models from different providers, then check their answers |
 | [diagnosing-bugs](skills/diagnosing-bugs) | Triage live incidents and uncertain retries, or reproduce and fix code defects |
 | [grilling](skills/grilling) | Stress-test a plan, decision or idea in rounds of questions |
+| [optimize](skills/optimize) | Reduce time, cost or resource use while checking completion and quality |
 | [overhaul](skills/overhaul) | Review a whole project on six axes, then apply an approved plan in proven lots (invoked by hand) |
 | [research](skills/research) | Compare how serious projects solve a problem, or check API and version facts at the source |
 | [writing-for-agents](skills/writing-for-agents) | Write skills, `AGENTS.md` and other documents agents read |
@@ -39,9 +40,8 @@ so every machine has the same set;
 ## Third-party skills
 
 [`external.txt`](external.txt) lists them, one source per line; none today. An update installs
-whatever its source publishes, unread, so list only sources you control. Only skills every repository uses are
-global: a UI or Rust skill (`shadcn`, BeautifulRust's) is added in the repository that needs it, since each global
-skill's description loads into every session.
+whatever its source publishes, unread, so list only sources you control. Keep global entries useful across projects.
+Install specialized UI or Rust skills in the repository that needs them to keep discovery focused.
 
 ## Adding a skill
 
