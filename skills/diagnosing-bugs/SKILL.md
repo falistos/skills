@@ -1,89 +1,50 @@
 ---
 name: diagnosing-bugs
-description: "Diagnose code bugs, crashes, failing tests or performance regressions (\"ça marche pas\", \"c’est lent\") and fix rounds; a live service incident where code is not suspected starts with operations, not here."
+description: "Diagnose a live outage, blocked job, lost access or uncertain retry. Reproduce code defects, crashes, failing tests or performance regressions."
 ---
 
-# Diagnosing bugs
+# Diagnose a failure
 
-Follow phases in order; justify any skip explicitly. Read repo AGENTS.md and `docs/decisions.md` for the
-affected modules and decisions.
+For a live outage, lost access, blocked job or timed-out write, start with
+[incident recovery](references/incident.md). Establish the effect of the first attempt before
+retrying. Use the code path below when the evidence points to a defect.
 
-## Evidence hygiene
+For a runtime benchmark or performance regression, read
+[performance measurements](references/performance.md) before relying on a number.
+For session costs or handoffs, use the workflow audit in `correct` when available.
+For an unexpectedly clean report, compare expected inputs, targets and omissions with
+actual coverage before blaming the checker.
 
-Redact secrets as `<REDACTED>` before showing commands, output or artifacts. Credentials stay in environment
-variables; quote only relevant artifact lines because captures may contain auth headers. If redaction removes
-necessary evidence, explain and ask the user.
+## Reproduce the symptom
 
-## 1. Build a tight, red-capable loop
+Use the smallest repeatable check that reaches the user's failing operation. Follow repository
+guidance and relevant design decisions. Prefer an existing test, a CLI fixture, a safe request
+on dev, or a recorded event replayed in isolation. Keep private data out of examples and logs.
 
-Spend the effort here before forming a theory. Find a rerunnable pass/fail signal for the user's exact
-symptom, not merely "no crash". Prefer, in order:
+Show a command you ran and its redacted failure. For intermittence, record failures over attempts
+and the conditions that change the rate. Control time, input, concurrency and external state where
+they matter. A passing check that never exercised the operation is inconclusive.
 
-1. Failing unit/integration/E2E test, through the repo's own test conventions and harness when it has them.
-2. Curl/HTTP script against dev.
-3. CLI fixture with stdout diff against a known-good snapshot.
-4. Headless Playwright/Puppeteer DOM/console/network assertion.
-5. Captured request/payload/event replay through the path in isolation.
-6. Throwaway minimal service harness with mocked dependencies.
-7. Property/fuzz loop (for example 1000 inputs).
-8. Automated known-state bisection (`git bisect run`).
-9. Differential old/new version or config outputs.
-10. Structured human loop as last resort: numbered steps, exact values to report, one hypothesis per round.
+If you cannot reproduce the symptom, say what was tried and which observation is missing.
+Collect that evidence within the authorized scope. Leave the cause unconfirmed until a replay
+and the code path support it.
 
-Tighten setup/scope, assert the specific symptom, and control time, RNG, filesystem and network. Aim for
-seconds; server boot gates are the accepted exception. For nondeterminism raise and pin reproduction rate
-(100× trigger, stress, parallelism, timing windows/sleeps) until debuggable; a 1% rate is inadequate.
+## Isolate the cause
 
-**Gate:** name one already-run command and show redacted invocation/output. It must reach the real bug path,
-catch the exact symptom, be deterministic (or have a pinned high repro rate), fast, and unattended except for
-a structured human loop. No such command means no phase 2; code reading to construct the loop is not a license
-to theorize.
+Minimize the failing case while keeping the original for the final replay. For each plausible
+explanation, identify a result that would refute it. Test the most discriminating one first.
+Read the relevant code and inspect the boundary where behavior diverges. Change one variable
+at a time. Mark temporary instrumentation so it can be removed.
 
-If no loop can be built, stop, list attempts and request missing environment access, a redacted
-HAR/log/core/timestamped recording, or permission for temporary production instrumentation. Do not hypothesize
-without the loop.
+If two failed fixes share a premise, test that premise directly before trying a third.
+For races, verify the completion or ordering event instead of relying on a delay.
 
-## 2. Reproduce and minimize
+## Verify the correction
 
-Observe the user's failure, repeatedly or at a high enough rate, and capture its exact error/output/timing.
-Remove inputs, callers, config, data and steps one at a time, rerunning after each cut. Finish only when each
-remaining element is load-bearing: removing any makes the loop green.
+Fix the cause at its owner. Where a regression test belongs, exercise the actual caller and
+observe it fail for the expected reason before applying the fix. For a deliberate mutation,
+confirm the intended input changed. A setup error cannot establish the regression.
 
-## 3. Rank hypotheses
-
-Before testing, write every hypothesis the evidence supports, each with a falsifiable prediction: "If X
-causes this, changing Y removes/worsens it." Discard or sharpen unfalsifiable claims. Show the ranked list to the user before testing;
-continue with your ranking if they are absent.
-
-## 4. Instrument
-
-Map each probe to one prediction; change one variable. Prefer debugger/REPL, then targeted boundary logs. Give
-every debug log a unique prefix such as `[DEBUG-a4f2]` so cleanup is searchable.
-
-For performance, read `references/performance.md` before trusting, reporting or acting on any
-baseline/speedup/regression number; logs alone are usually insufficient.
-
-## 5. Fix at the correct seam
-
-Before the fix, convert the minimal repro into a regression test only where it exercises the real call-site
-pattern (including multiple callers or the triggering chain). A shallow test is false confidence. If no
-correct seam exists, report that architectural finding.
-
-1. Run the regression test red. If red was forced by code/fixture mutation, diff a pristine copy to prove the
-   mutation landed.
-2. Apply the fix and run it green.
-3. Replay the original, unminimized phase 1 scenario.
-
-**After two fixes sharing a premise fail the same loop**, write that premise and test it directly before a
-third. Use a rerunnable observation that differs if it is false; inspect failure distribution across
-inputs/threads/platforms/runs. If contradicted, return to phase 3 with what the failures share; if confirmed,
-ask the next why because fixes treated a consequence. Remove the causing condition rather than compensating
-for it. No further fix until the premise is written and tested.
-
-## 6. Finish
-
-- Original loop no longer reproduces.
-- Regression passes, or missing correct seam is documented.
-- Search confirms all uniquely prefixed debug instrumentation removed.
-- Throwaway prototypes deleted or moved to an explicitly marked debug location.
-- Commit/PR states the confirmed cause for the next debugger.
+Replay the reduced case and the original operation, including the affected version or platform.
+Report the confirmed cause, evidence before and after, and gaps in coverage. Remove temporary
+instrumentation and disposable fixtures.
