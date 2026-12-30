@@ -1,0 +1,4 @@
+interface:
+  display_name: "Catch up"
+  short_description: "Summarize changes or recover the current state of a topic"
+  default_prompt: "Use $catch-up. Catch me up on this work and flag decisions waiting for me."

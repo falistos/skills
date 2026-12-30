@@ -1,6 +1,6 @@
 ---
 name: correct
-description: "Audit sessions, handoffs and recurring work. Use after a correction, for a retrospective or to recover or preserve a method (comme la dernière fois)."
+description: "Audit sessions, handoffs or recurring mistakes. Preserve a proven method or repeat it safely for comme d’hab or comme la dernière fois."
 ---
 
 # Learn from work
@@ -10,7 +10,8 @@ Choose the outcome the requester wants.
 - **Where did the work go wrong?** Use the [workflow audit](references/workflow-audit.md) for a
   series of sessions or handoffs. An audit ends with findings unless changes were requested.
 - **How do we prevent a repeat?** Start with the failed decision below.
-- **Do it again.** Start at [resume](#resume-a-procedure).
+- **Do it again, comme d’hab.** Start at [resume](#resume-a-procedure). For a status
+  question alone, use `catch-up` when available and leave the work untouched.
 - **Keep this method.** Start at [reuse](#reuse-a-method). A successful workaround may belong
   only to the project that needed it.
 

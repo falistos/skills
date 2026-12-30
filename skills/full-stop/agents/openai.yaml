@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full stop"
+  short_description: "Prepare a reviewed change and leave the merge to the owner"
+  default_prompt: "Bring this change to a ready PR with $full-stop."
