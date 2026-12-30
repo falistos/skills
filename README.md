@@ -27,15 +27,23 @@ so every machine has the same set;
 
 | Skill | What it does |
 |---|---|
+| [blast-radius](skills/blast-radius) | Verify what a change could break for downstream consumers |
+| [catch-up](skills/catch-up) | Summarize changes in a thread or recover verified project status across threads |
 | [clean-copy](skills/clean-copy) | Write or tighten user-facing strings |
 | [correct](skills/correct) | Audit repeated work and handoffs, prevent a recurring mistake, or find and reuse a proven procedure |
 | [council](skills/council) | Put one question to three models from different providers, then check their answers |
 | [diagnosing-bugs](skills/diagnosing-bugs) | Triage live incidents and uncertain retries, or reproduce and fix code defects |
+| [full-send](skills/full-send) | Finish an explicitly requested, authorized delivery and verify its effect |
+| [full-stop](skills/full-stop) | Prepare a checked PR or draft and leave the final action to the requester |
 | [grilling](skills/grilling) | Stress-test a plan, decision or idea in rounds of questions |
 | [optimize](skills/optimize) | Reduce time, cost or resource use while checking completion and quality |
 | [overhaul](skills/overhaul) | Review a whole project on six axes, then apply an approved plan in proven lots (invoked by hand) |
 | [research](skills/research) | Compare how serious projects solve a problem, or check API and version facts at the source |
 | [writing-for-agents](skills/writing-for-agents) | Write skills, `AGENTS.md` and other documents agents read |
+
+`full-stop` and `full-send` are discoverable so plain-language requests work.
+Their bodies require a direct instruction. They confer no authority. Keep any local
+override of standing merge approval beside that approval so it holds even if discovery fails.
 
 ## Third-party skills
 

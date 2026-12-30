@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full send"
+  short_description: "Complete an authorized delivery and verify the outcome"
+  default_prompt: "Use $full-send to deliver this change within the approved scope."
