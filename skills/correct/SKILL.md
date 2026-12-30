@@ -1,65 +1,54 @@
 ---
 name: correct
-description: "Use after an owner correction (\"encore la même erreur\"), for a retrospective (\"retro\"), when closing a piece of work with lessons, or to capture a hard-won procedure as a skill (\"make that a skill\", \"garde ça\", \"on refera pareil\", \"skillify\")."
+description: "Audit sessions, handoffs and recurring work. Use after a correction, for a retrospective, or to preserve a method that worked across tasks."
 ---
 
-# Correct
+# Learn from work
 
-Make the shortest path a fresh agent copies the right one; prose advises, mechanisms fail loudly. A successful
-procedure worth keeping goes to section 4.
+Choose the outcome the requester wants.
 
-## 1. Collect
+- **Where did the work go wrong?** Use the [workflow audit](references/workflow-audit.md) for a
+  series of sessions or handoffs. An audit ends with findings unless changes were requested.
+- **How do we prevent a repeat?** Start with the failed decision below.
+- **Keep this method.** Start at [reuse](#reuse-a-method). A successful workaround may belong
+  only to the project that needed it.
 
-Read owner corrections (Claude JSONL in `~/.claude/projects/`, T3 via `t3_thread_read`), reviews, reverts,
-`fix:` commits and workaround comments. At the close of a tracked piece of work, include its reports and
-recorded lessons.
+## Find the failed decision
 
-Group mistake classes: two occurrences, or one owner correction, qualifies. Finish when every input has a
-class or a reason for exclusion.
+Start from an explicit correction or independent examples of the same error. Group retries of
+one attempt together. Use permitted session history, reviews, reverts and the current code.
+Identify what the agent knew at the decision point, the expected result and the observed failure.
+Check whether the current version still permits it.
 
-## 2. Diagnose what allowed it
+## Put the fix where it works
 
-- **Navigation**: missing pointer caused a long search.
-- **Checks**: inspect gate/CI first; an existing unwired/skipped/broken check is the finding, not grounds for
-  another. No gate is its own finding.
-- **Access**: unavailable logs, state or service.
-- **Tool economy**: unnecessarily expensive/noisy calls.
-- **Steering sediment**: no-op, contradictory or unenforced instructions.
+| Cause | First place to check |
+|---|---|
+| Two ways to change the same state | The owning API or type. Remove the misleading path. |
+| A check missed the error | Its inputs, coverage and wiring. Repair the existing check first. |
+| A mechanical violation | Build, lint, test or command guard. Point to the supported alternative. |
+| An agent missed an existing procedure | Its name, trigger and availability in the actual client. |
+| Missing access, delivery or logs | The service boundary. Report the missing signal or permission. |
+| A decision that needs judgment | The relevant review criterion or a conditional step in the skill. |
 
-## 3. Choose and prove a mechanism
+Reproduce the error safely before changing the mechanism. Replay the same failing case after
+the change and check an adjacent valid case. Keep unrelated violations outside the change.
+Retire instructions made redundant by a verified check.
 
-Prevent with the smallest effective mechanism, in this order (architecture/API → type → lint/CI/gate
-→ judgement rule → skill):
+## Reuse a method
 
-- Architecture/API: one state owner, one supported path, hidden internals and one source of truth; remove
-  obsolete examples agents would copy.
-- Checks name the replacement file/type/function; ratchet existing widespread violations by rejecting only new
-  ones. Shell bans belong in the agents' command guard; build-checkable rules in the build's checks.
-- Judgement rules go in repo AGENTS.md, the diff review brief, or the always-on rules file for every session;
-  skills serve reusable judgement procedures.
-- A broken pre-existing rule must move up a level in this change.
+Capture the trigger as it sounded **before** the solution was known, the decision that mattered,
+the evidence of success and a case where the method would be wrong. Check existing tools, skills
+and references for an equivalent rule, including one with a different name.
 
-One commit per class, most frequent first. For each check, replay the mistake on a scratch branch or offending
-snippet and capture red output; run the same command green locally and in CI. Keep exceptions on the offending
-line with a reason. Delete rules made unnecessary by the mechanism.
+Keep local preferences, private examples, permissions and deployment details in their own scope.
+For shared use, recreate a sanitized case in a second context. Compare the outcome with and
+without the method. If the second context needs private knowledge, or the method adds nothing,
+leave it local. Feedback counts can nominate a method. They cannot authorize publication.
 
-Done when every class has a ready-to-merge change or an explicit reason it remains open.
+Prefer a branch of the existing procedure. Add a separate skill only for an independently
+recognizable task. Use `writing-for-agents` when available and follow the target repository's
+distribution rules. For a proposal, return the proposed change and its evidence without publishing.
 
-## 4. Capture a procedure as a skill
-
-Write one only if it is repeatable here, needed several attempts or knowledge not readily rediscovered, and a fresh
-agent cannot recover it from the code. Otherwise say so; repo knowledge goes in an AGENTS.md line or a comment.
-
-From the session, take: the trigger as seen before the answer was known (the description); the ordered steps that
-worked, with exact commands, paths, flags and versions; the wrong turns and why they failed; each step's success
-check; where the procedure stops applying. Point to specs, service docs and commits by path instead of copying them.
-
-Load `writing-for-agents` when installed and follow the target repo's authoring rules (`name` = folder). Keep it to
-one screen; split a long one into diagnosis and a named fix. Shared skills go to their skills repo through a PR;
-repo-specific ones to `.agents/skills/<name>/` with a `.claude/skills/<name>` symlink. Honor an explicit path; ask
-before another location. Done when the description would trigger on the original problem six months later.
-
-## Reply
-
-One row per class: evidence (links, lines, lesson), level and why the higher level did not work, change,
-red/green proof. Then list pruned rules.
+Report what changed, what the replay showed and what remains uncertain. If the same issue
+recurs, reopen the failed decision before adding another instruction.

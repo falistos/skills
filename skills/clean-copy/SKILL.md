@@ -1,6 +1,6 @@
 ---
 name: clean-copy
-description: "Use when writing or reviewing user-facing strings, labels, hints, empty states, toasts or confirmations, or asked to clean up / tighten copy."
+description: "Write or tighten user-facing labels, hints, empty states, confirmations and errors. Use when reviewing interface copy."
 ---
 
 # Clean copy
@@ -8,9 +8,9 @@ description: "Use when writing or reviewing user-facing strings, labels, hints, 
 Decide whether a string belongs on screen before improving its wording. Read it beside the actual label, value
 and controls.
 
-## Deletion ladder
+## Decide what to cut
 
-Stop at the first matching rung:
+For each string, use the first reason that applies.
 
 1. **Unprompted question**: remove copy about something the user would never wonder about; reassurance can
    create the doubt it answers.
@@ -33,5 +33,5 @@ Move rare-state explanations into that state where possible.
 
 ## Review output
 
-For each failing string: `file:line`, current text, rewrite or `cut`, and the failed rung. Cut whole clauses
-before trimming words; leave passing copy alone.
+For each failing string give its location, current text, suggested rewrite or `cut`, and why.
+Cut whole clauses before trimming words. Leave passing copy alone.

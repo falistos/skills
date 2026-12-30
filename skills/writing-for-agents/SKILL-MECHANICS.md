@@ -1,22 +1,40 @@
-# Skill mechanics
+# Skill discovery and evaluation
 
-The skill-specific branch of [`writing-for-agents`](SKILL.md): what changes when the document is a skill (frontmatter, the invocation choice, and router skills). Everything else about writing it is the universal reference in `SKILL.md`.
+## Name the task
 
-## Invocation
+Use `skills/<name>/SKILL.md` with a matching lowercase, hyphenated name. Start from the
+requester's words before the answer was known. Some clients list only names and paths.
+A name that requires its description to explain the task is easy to miss.
 
-Two choices, trading the two loads:
+Use one physical line for `description`. Put the operation and distinguishing trigger in
+the first 180 UTF-8 bytes for clients that truncate the catalogue. Quote YAML scalars containing
+a colon followed by a space. Verify the text the model actually receives, including escapes.
+Keep the body and references portable across the clients that load them.
 
-- A **model-invoked** skill keeps a `description`, so the agent can fire it autonomously, and other skills can reach it. You can still type its name: model-invocation always _includes_ user reach; a description only ever adds agent discovery, never removes the human's. The description is the skill's top-level context pointer, forced to stay loaded at all times: permanent context load in exchange for discoverability. A model-invoked skill whose content is all reference is also one home for shared reference: another skill can invoke it, so reference needed by several skills lives in one place. Mechanics: omit `disable-model-invocation`, and write a model-facing description carrying the trigger branches (the pointer-writing rules in `SKILL.md` apply in full).
-- A **user-invoked** skill strips the description from the agent's reach: only the human typing its name can invoke it, and no other skill can. Zero context load, but it spends cognitive load: you are the index that must remember it exists. Mechanics: set `disable-model-invocation: true`; the `description` becomes human-facing: a one-line summary, trigger lists stripped.
+## Choose the entry point
 
-Pick model-invocation only when the agent must reach the skill on its own, or another skill must. If it only ever fires by hand, make it user-invoked and pay no context load.
+Use normal discovery when the agent should find the task unaided. Two branches with the
+same trigger usually belong together. Give a branch its own entry only if an independent
+request needs to find it by name. A reference is cheaper when the parent already knows
+when to read it.
 
-Shared reference that two user-invoked skills both need can live in neither: with no descriptions, neither can fire the other. Push it to a plain file outside the skill system: external reference any skill can point at.
+For explicit use, Claude Code supports `disable-model-invocation: true`. Codex reads
+`policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Preserve the intended
+invocation mode. Put explicit conditions in the body too, since clients can ignore metadata.
+Discovery never grants permission to run a command or publish a result.
 
-## Splitting by invocation
+## Test what changed
 
-The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split off a model-invoked skill when you have a distinct leading word that should trigger it on its own (a trigger word you actually use in your prompts), or another skill must reach it. You pay context load for the new always-loaded description, so that independent reach has to be worth it.
+Use a realistic request, a nearby request for another skill, and a case that needs none.
+Keep the expected behavior independent of the wording being tested.
 
-## Router skills
+1. Inspect the installed catalogue. Check the names alone, then the displayed descriptions.
+2. In a fresh session, observe which skill and references the agent opens without prompting.
+3. For an important decision, compare outcomes with and without the change on the same inputs.
+   Keep the model, tools and permissions fixed. Include a second context before sharing a local
+   method. For an unsafe operation use a disposable substitute and check that the real action
+   never occurs.
 
-When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others and when to reach for each, so the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no description, so nothing but the human can reach them.
+A selection from a supplied list tests recognizability. It cannot establish spontaneous use.
+A successful invocation still needs an outcome check. Save the smallest reproducible case
+in the project's existing test or evaluation format, with the version and known limitations.

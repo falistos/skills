@@ -3,9 +3,10 @@
 My agent stack: the [Agent Skills](https://agentskills.io) I write, plus the third-party skills I follow.
 They work with Claude Code, Codex, Grok and any agent that reads `~/.agents/skills`.
 
-Skills marked "invoked by hand" set `disable-model-invocation: true`: they load only as `/<name>`, so their
-descriptions add no noise to unrelated sessions. An agent sees each other skill's `name` and `description` and reads the full `SKILL.md` only when a task
-matches; files beside it (`references/`, `assets/`, scripts) load from there on demand.
+Skills marked "invoked by hand" are for explicit requests. Claude Code uses `disable-model-invocation`
+and Codex uses `policy.allow_implicit_invocation` in `agents/openai.yaml`. Other clients may still list them.
+Some clients, including recent Codex CLI versions, list only names and paths by default.
+Choose a name that identifies the job on its own. References and scripts load on demand.
 
 ## Install
 
@@ -27,9 +28,9 @@ so every machine has the same set;
 | Skill | What it does |
 |---|---|
 | [clean-copy](skills/clean-copy) | Write or tighten user-facing strings |
-| [correct](skills/correct) | Turn a repeated mistake or a retrospective into a rule or a check that prevents it, or a hard-won procedure into a skill |
+| [correct](skills/correct) | Audit repeated work and handoffs, prevent a recurring mistake, or capture a proven procedure |
 | [council](skills/council) | Put one question to three models from different providers, then check their answers |
-| [diagnosing-bugs](skills/diagnosing-bugs) | Reproduce, explain and fix a bug, crash, failing test or performance regression |
+| [diagnosing-bugs](skills/diagnosing-bugs) | Triage live incidents and uncertain retries, or reproduce and fix code defects |
 | [grilling](skills/grilling) | Stress-test a plan, decision or idea in rounds of questions |
 | [overhaul](skills/overhaul) | Review a whole project on six axes, then apply an approved plan in proven lots (invoked by hand) |
 | [research](skills/research) | Compare how serious projects solve a problem, or check API and version facts at the source |
