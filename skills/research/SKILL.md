@@ -5,9 +5,9 @@ description: "Compare approaches, verify API or version facts and investigate pu
 
 # Research a decision
 
-For a single fact such as a flag or a version, check the primary source and answer inline
-with the citation and any caveat. Stop there unless the requester asked for a file or a
-different format. If sources disagree, explain the uncertainty.
+For a single fact such as a flag or a version, check the primary source for the relevant
+version. Answer inline with the citation and any caveat, including conflicting evidence.
+Stop there unless the requester asked for a file or a different format.
 
 For a broader decision, identify what the answer will change and where the notes belong. For an audit
 of past sessions or repeated work, use the workflow audit in `correct` when available.

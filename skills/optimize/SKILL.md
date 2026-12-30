@@ -9,8 +9,8 @@ Define success in the user's terms. Pick the measure to improve and the behavior
 survive. For voice, time a complete reply to a hesitant speaker. For an export, count files
 the recipient can open and use. A shorter wait for an incomplete result fails both tests.
 
-For a new slowdown, start with `diagnosing-bugs`. For CI history or an audit of past agent
-sessions, prefer `ci-audit` or `correct` respectively when available.
+For a new slowdown, reproduce the regression first. When available, use `diagnosing-bugs`
+for regressions, `ci-audit` for CI history and `correct` for past agent sessions.
 
 ## Find the limit
 
@@ -23,9 +23,10 @@ estimates and give the cheapest check that could disprove the leading idea. Stop
 
 ## Test a change
 
-When asked to improve the system, try the smallest reversible change that tests the hypothesis.
-Keep inputs, load, cache state and quality criteria comparable. Count failures, retries and
-partial results on both sides. Compare latency over the same population and disclose exclusions.
+Test the smallest authorized, reversible change. Prefer an isolated environment and stay
+within approved spend. Keep inputs, load, cache state and quality criteria comparable.
+Count failures, retries and partial results on both sides. Compare latency over the same
+population and disclose exclusions.
 
 For a controlled runtime benchmark, use the `diagnosing-bugs` skill's
 `references/performance.md` when installed. If working standalone, profile separately, check
