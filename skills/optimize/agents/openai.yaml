@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize"
+  short_description: "Reduce time or cost per usable result"
+  default_prompt: "Use $optimize to test whether a change improves the outcome without sacrificing quality."

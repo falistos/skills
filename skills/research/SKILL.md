@@ -5,7 +5,11 @@ description: "Compare approaches, verify API or version facts and investigate pu
 
 # Research a decision
 
-Identify the question, what the answer will change and where the notes belong. For an audit
+For a single fact such as a flag or a version, check the primary source and answer inline
+with the citation and any caveat. Stop there unless the requester asked for a file or a
+different format. If sources disagree, explain the uncertainty.
+
+For a broader decision, identify what the answer will change and where the notes belong. For an audit
 of past sessions or repeated work, use the workflow audit in `correct` when available.
 
 Set the comparison criteria before inspecting candidates. Check the same constraints for each
